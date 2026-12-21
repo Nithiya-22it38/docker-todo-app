@@ -23,7 +23,7 @@ docker compose up -d
 4. Open http://localhost:3000
 
 ## Docker image
-Published on Docker Hub: `YOUR_USERNAME/todo-app:1.0`
+Published on Docker Hub: `nithiyadharshini/todo-app:1.0`
 
 ## What I learned
 - Writing a Dockerfile and building images
