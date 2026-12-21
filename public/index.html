@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head><title>To-do list</title></head>
+<body style="font-family:sans-serif;max-width:400px;margin:40px auto">
+  <h2>My To-do List</h2>
+  <input id="task" placeholder="New task">
+  <button onclick="addTask()">Add</button>
+  <ul id="list"></ul>
+
+  <script>
+    async function load() {
+      const tasks = await (await fetch('/tasks')).json();
+      const list = document.getElementById('list');
+      list.innerHTML = '';
+      tasks.forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t.title + ' ';
+        const btn = document.createElement('button');
+        btn.textContent = 'Delete';
+        btn.onclick = () => removeTask(t._id);
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    }
+    async function addTask() {
+      const input = document.getElementById('task');
+      if (!input.value.trim()) return;
+      await fetch('/tasks', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ title: input.value })
+      });
+      input.value = '';
+      load();
+    }
+    async function removeTask(id) {
+      await fetch('/tasks/' + id, { method: 'DELETE' });
+      load();
+    }
+    load();
+  </script>
+</body>
+</html>
